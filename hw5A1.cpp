@@ -1,0 +1,59 @@
+#include <iostream> 
+using namespace std;
+
+int totalGold(int donations[], int size){ 
+
+int total = 0;
+for (int i = 0; i < size; i++) 
+{
+    total += donations[i];
+}
+
+return total; 
+
+}
+
+
+
+
+int main() {
+   
+const int Max=100; 
+int donations[Max];
+int count; 
+
+cout << "Enter the number of gold donations: "; 
+cin >> count;
+
+for (int i=0; i< count; i++){
+
+cout<< "Enter gold donation " << i+1 << ": "; 
+cin>> donations[i];
+
+}
+
+int total= totalGold(donations, count);
+int goal = 42500; 
+
+cout << "--- Vault Funding ---" << endl; 
+cout << "Total gold donated: " << total << endl;
+cout << "Vault goal: " << goal << endl; 
+
+if (total >= goal) {
+    cout << "The Vault was fully funded! Surplus: " << (total-goal) << " gold" << endl;
+
+}
+
+else{ 
+
+
+cout << "The Vault still needs " << (goal-total) << " more gold." << endl;
+
+
+}
+
+
+
+    return 0;
+}
+
